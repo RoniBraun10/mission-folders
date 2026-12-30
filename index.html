@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הבחירה בידיים שלך</title>
+<meta name="claude:search" content="תפריט פעילויות אינטראקטיבי בעברית עם שלוש תיקיות תלת ממדיות על רקע כהה: משחקים, בונים וממציאים. לוחצים על תיקייה, היא נפתחת ודף ההסבר יוצא ממנה.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* layout: one column of physical folders; a sheet slides out of each when opened */
+:root{color-scheme:dark;--bg:#111a30;--deep:#0a1020;--panel:#1d2a49;--ink:#f3f6ff;--soft:#b4c0de;--game:#ff7a59;--wood:#f2b84b;--idea:#4fd1c5;--dark:#141b2e;--ease:cubic-bezier(.2,.9,.3,1.25)}
+*{box-sizing:border-box}
+html{background:var(--deep)}
+body{margin:0;color:var(--ink);font:400 17px/1.55 Rubik,Heebo,system-ui,sans-serif;overflow-x:clip;position:relative;min-height:100vh;background:radial-gradient(520px 460px at 100% 390px,rgb(255 122 89/.2),transparent 70%),radial-gradient(520px 460px at 0 640px,rgb(242 184 75/.14),transparent 70%),radial-gradient(560px 480px at 100% 900px,rgb(79 209 197/.17),transparent 70%),linear-gradient(170deg,#1c2a50,var(--bg) 45%,var(--deep))}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgb(180 192 222/.2) 1px,transparent 1.4px) 0 0/22px 22px;pointer-events:none}
+main{position:relative;max-width:580px;margin:auto;padding:36px 18px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{font-weight:900;font-size:clamp(46px,14vw,76px);line-height:1;letter-spacing:-.01em;margin:0;text-align:center;color:#e6ebf8;text-shadow:0 6px 18px rgb(0 0 0/.35)}
+h1 span{display:block;width:fit-content;margin:14px auto 0;padding:.1em .3em .16em;color:var(--dark);background:linear-gradient(160deg,#ffd67d,var(--wood) 55%,#dd9c2c);border:5px solid var(--ink);border-radius:16px;rotate:-4deg;text-shadow:none;box-shadow:0 5px 0 #8f9cc0,0 20px 30px rgb(0 0 0/.5)}
+.lead{color:var(--soft);margin:34px 0 26px;text-align:center}
+.lead strong{display:block;font-weight:900;font-size:27px;line-height:1.3;margin-bottom:8px}
+.lead span{display:block}
+</style>
+<h1>זיו, הבחירה <span>בידיים שלך</span></h1>
+<p class="lead"><strong><b style="color:var(--game)">לשחק?</b> <b style="color:var(--wood)">לבנות?</b> <b style="color:var(--idea)">להמציא?</b></strong><span>שלושה רעיונות מחכים לך, לחץ ותציץ.</span><span>תבחר מה שמושך אותך, אין תשובה לא נכונה.</span></p>
+
+<style>
+.folder{--c:var(--game);--lo:#b9432a;--hi:#ff9a80;margin-bottom:30px;position:relative}
+.wood{--c:var(--wood);--lo:#a86f17;--hi:#ffd483}
+.idea{--c:var(--idea);--lo:#1f8980;--hi:#8aeae1}
+summary{list-style:none;cursor:pointer;display:block;position:relative;z-index:1;padding-top:56px;-webkit-tap-highlight-color:transparent;transition:translate .3s var(--ease)}
+summary::-webkit-details-marker{display:none}
+summary:focus{outline:none}
+summary:focus-visible .front{outline:3px solid var(--ink);outline-offset:4px}
+/* back board and tab */
+.back{position:absolute;inset:32px 0 0;border-radius:18px 0 20px 20px;background:linear-gradient(var(--lo),color-mix(in srgb,var(--lo) 70%,#000));transition:box-shadow .3s}
+.tab{position:absolute;bottom:calc(100% - 1px);right:0;height:33px;width:178px;padding:0 18px 0 34px;display:flex;align-items:center;justify-content:flex-end;font-weight:700;font-size:13px;letter-spacing:.06em;color:#fff;background:var(--lo);clip-path:path("M0 33C14 33 14 0 30 0H164Q178 0 178 14V33Z")}
+/* sheets that peek out */
+.paper{position:absolute;top:44px;left:16px;right:14px;height:70px;border-radius:9px 9px 0 0;background:repeating-linear-gradient(transparent 0 11px,rgb(20 27 46/.13) 11px 12px),#f3f6ff;transition:translate .35s var(--ease),rotate .35s var(--ease)}
+.p2{background:#c9d3ec;left:24px;right:24px}
+/* front pocket */
+.front{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:20px 18px 18px;color:var(--dark);border-radius:16px 16px 20px 20px;background:var(--tex),linear-gradient(165deg,var(--hi),var(--c) 38%,color-mix(in srgb,var(--c) 84%,var(--lo)));box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.16),inset 0 -5px 0 rgb(0 0 0/.16),0 -3px 8px rgb(0 0 0/.22),0 16px 26px rgb(0 0 0/.38);transform-origin:50% 100%;transform:perspective(900px) rotateX(0);transition:transform .35s var(--ease)}
+/* each folder has its own material */
+.game{--tex:conic-gradient(rgb(20 27 46/.07) 25%,transparent 0 50%,rgb(20 27 46/.07) 0 75%,transparent 0) 0 0/12px 12px}
+.wood{--tex:repeating-radial-gradient(ellipse 420px 46px at 18% 62%,rgb(90 50 0/.13) 0 1.5px,transparent 2.5px 11px)}
+.idea{--tex:linear-gradient(rgb(20 27 46/.09) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgb(20 27 46/.09) 1px,transparent 1px) 0 0/18px 18px}
+.icon{width:64px;height:64px;border-radius:15px;background:var(--dark);color:var(--c);display:grid;place-items:center;box-shadow:inset 0 2px 5px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.45)}
+.icon svg{width:42px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.icon .f{fill:currentColor;stroke:none}
+.txt strong{display:block;font-weight:900;font-size:33px;line-height:1.05;letter-spacing:-.02em}
+.sub{display:block;font-weight:500;font-size:16px;line-height:1.35;margin-top:4px;text-wrap:balance}
+.cta{grid-column:1/-1;margin-top:14px;display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 18px;border-radius:12px;background:var(--dark);color:var(--ink);font-weight:700;font-size:16px;box-shadow:0 4px 0 rgb(20 27 46/.4);transition:translate .12s,box-shadow .12s}
+.cta svg{width:20px;fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+/* reactions */
+@media (hover:hover){
+summary:hover{translate:0 -4px}
+summary:hover .back{box-shadow:0 0 46px color-mix(in srgb,var(--c) 55%,transparent)}
+summary:hover .front{transform:perspective(900px) rotateX(-9deg)}
+summary:hover .paper{translate:0 -13px;rotate:-.8deg}
+summary:hover .p2{translate:0 -20px;rotate:1.4deg}
+summary:hover .cta svg{transform:translateY(4px)}
+}
+summary:active .cta{translate:0 4px;box-shadow:none}
+summary:active .cta svg{transform:translateY(6px)}
+summary:active .back,[open]>summary .back{box-shadow:0 0 46px color-mix(in srgb,var(--c) 50%,transparent)}
+[open]>summary .paper{translate:0 -13px;rotate:-.8deg}
+[open]>summary .p2{translate:0 -20px;rotate:1.4deg}
+[open]>summary .cta{display:none}
+/* the sheet */
+.sheet{position:relative;margin:-14px 10px 0;padding:36px 18px 22px;border-radius:0 0 18px 18px;background:linear-gradient(rgb(0 0 0/.35),transparent 34px),var(--panel);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);border-top:0;box-shadow:0 18px 30px rgb(0 0 0/.35);animation:out .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes out{from{translate:0 -36px;opacity:.3}}
+h2{font-weight:900;font-size:21px;line-height:1.3;color:var(--c);margin:0 0 12px}
+.steps{list-style:none;margin:0 0 6px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 52px 18px 0;text-wrap:balance}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:36px;height:36px;border-radius:11px;background:linear-gradient(160deg,var(--hi),var(--c));color:var(--dark);font-weight:900;font-size:18px;line-height:36px;text-align:center;box-shadow:0 3px 0 var(--lo)}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:17px;top:44px;bottom:4px;border-right:2px dashed color-mix(in srgb,var(--c) 60%,transparent)}
+.steps strong{display:block;font-weight:700;font-size:19px;line-height:36px}
+.note{margin:0 0 22px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent);font-weight:500}
+.gets{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gets li{position:relative;padding-right:30px;text-wrap:balance}
+.gets li::before{content:"";position:absolute;right:3px;top:.38em;width:14px;height:7px;border:solid var(--c);border-width:0 0 3px 3px;rotate:-45deg}
+</style>
+
+<details class="folder game">
+<summary>
+<span class="back"><span class="tab" dir="ltr">01 // GAMING</span></span>
+<span class="paper p2"></span><span class="paper"></span>
+<span class="front"><span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 14h18a11 11 0 0 1 10.800 9l1.700 9.500a5.500 5.500 0 0 1-9.700 4.300L32 32H16l-3.800 4.800a5.500 5.500 0 0 1-9.700-4.300L4.200 23A11 11 0 0 1 15 14Z"/><path d="M16 19v8M12 23h8M24 14V9"/><circle class="f" cx="31" cy="25.500" r="1.800"/><circle class="f" cx="35" cy="20.500" r="1.800"/></svg></span><span class="txt"><strong>משחקים</strong><span class="sub">או שמנצחים ביחד, או שנופלים ביחד</span></span><span class="cta"><span>לפתוח את התיק</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.500 10 13.500 16 7.500"/></svg></span></span>
+</summary>
+<div class="sheet">
+<h2>מה עושים</h2><ol class="steps">
+<li><strong>בוחרים</strong>משחק שבא לשנינו.</li>
+<li><strong>משחקים</strong>בסוני, באותו צד.</li>
+<li><strong>מנצחים</strong>רק ביחד, כי כל אחד חייב את השני.</li>
+</ol>
+<h2>מה אתה לוקח איתך</h2><ul class="gets">
+<li>משחק חדש.</li>
+<li>שותף לסוני 🎮</li>
+</ul>
+</div>
+</details>
+
+<details class="folder wood">
+<summary>
+<span class="back"><span class="tab" dir="ltr">02 // MAKER</span></span>
+<span class="paper p2"></span><span class="paper"></span>
+<span class="front"><span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-24 24 24)"><path d="M29 15 2 22v5l3 3 3-3 3 3.500 3-3 3 3.500 3-3 3 3.500 3-3 3 3.500V15Z"/><path d="M29 14h11a6 6 0 0 1 5.500 8L43 31a5 5 0 0 1-5 3.500h-9Z"/><path d="M35 20.500h4l-1.800 7.500H35Z"/></g></svg></span><span class="txt"><strong>בונים</strong><span class="sub">בוחרים, מתכננים ובונים מעץ אמיתי</span></span><span class="cta"><span>לפתוח את התיק</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.500 10 13.500 16 7.500"/></svg></span></span>
+</summary>
+<div class="sheet">
+<h2>מה עושים</h2><ol class="steps">
+<li><strong>בוחרים</strong>איזה רהיט קטן בא לך לבנות.</li>
+<li><strong>מתכננים ומעצבים</strong>נלמד למדל את הרהיט בעזרת <bdi>AI</bdi>.</li>
+<li><strong>בונים</strong>עובדים עם הידיים ובונים את מה שתכננו ועיצבנו.</li>
+</ol>
+<p class="note">את הכלים והעץ אני מביא.</p>
+<h2>מה אתה לוקח איתך</h2><ul class="gets">
+<li>רהיט שאתה תכננת.</li>
+<li>תלמד לעצב בעזרת <bdi>AI</bdi>.</li>
+</ul>
+</div>
+</details>
+
+<details class="folder idea">
+<summary>
+<span class="back"><span class="tab" dir="ltr">03 // APP LAB</span></span>
+<span class="paper p2"></span><span class="paper"></span>
+<span class="front"><span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34c0-4-6-7-6-15a12 12 0 0 1 24 0c0 8-6 11-6 15Z"/><path d="M19 39h10M21 43.500h6M24 34V24M19.500 20.500 24 24l4.500-3.500"/><path d="M24 3V1.500M6 19H4M44 19h-2M10.500 6.500 9 5M37.500 6.500 39 5"/></svg></span><span class="txt"><strong>ממציאים</strong><span class="sub">מה אם האפליקציה הבאה תהיה רעיון שלך?</span></span><span class="cta"><span>לפתוח את התיק</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.500 10 13.500 16 7.500"/></svg></span></span>
+</summary>
+<div class="sheet">
+<h2>מה עושים</h2><ol class="steps">
+<li><strong>מגלים</strong>איך יזמים חושבים והופכים בעיה לפתרון.</li>
+<li><strong>מתנסים</strong>בכלי <bdi>AI</bdi> חדשים, ועובדים איתם כמו מקצוען.</li>
+<li><strong>יוצרים</strong>מיזם מאפס, עד לפתרון ראשון שעובד.</li>
+</ol>
+<h2>מה אתה לוקח איתך</h2><ul class="gets">
+<li>תלמד לשחק במגרש של הגדולים.</li>
+<li>תרכוש ידע וכלים שלא מקבלים בבית הספר.</li>
+<li>מיזם שבנית בעצמך, ומי יודע, אולי גם תרוויח ממנו כסף.</li>
+</ul>
+</div>
+</details>
+
+<style>
+.end{position:relative;margin:72px 0 0;padding:26px 16px 24px;text-align:center;font-weight:500;font-size:18px;line-height:1.75;border:2px dashed #7f8fb8;border-radius:18px 0 20px 20px;background:rgb(29 42 73/.5)}
+.end::before{content:"";position:absolute;bottom:100%;right:-2px;width:112px;height:28px;border:2px dashed #7f8fb8;border-bottom:0;border-radius:14px 14px 0 0;background:rgb(29 42 73/.5)}
+.end svg{display:block;width:40px;margin:0 auto 10px;fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round}
+.end span{display:block}
+.end span:first-of-type{font-weight:900;font-size:22px}
+</style>
+<p class="end"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-dasharray="6 7.300"/><path d="M20 13v14M13 20h14"/></svg><span>אפשר לבחור אחד או יותר.</span><span>יש לך רעיון אחר? תרשום אותו בצד,</span><span>ונדבר על הכל במפגש הבא 😉</span></p>
+</main>
+</body>
+</html>
